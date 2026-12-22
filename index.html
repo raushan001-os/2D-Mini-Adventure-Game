@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Pixel Quest — A complete 2D pixel-art platformer adventure game built with HTML, CSS, Vanilla JavaScript, and the Canvas API." />
+  <title>Pixel Quest — 2D Mini Adventure Game</title>
+  <link rel="icon" type="image/svg+xml" href="assets/hero-preview.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <!-- Decorative pixel-art header bar above the viewport on desktop -->
+    <header class="site-header">
+      <div class="brand">
+        <img src="assets/hero-preview.svg" alt="Pixel Quest Hero" class="brand-icon" />
+        <span>PIXEL QUEST</span>
+      </div>
+      <div class="header-hint">
+        <kbd>A/D</kbd> or <kbd>←/→</kbd> Move &nbsp;·&nbsp; <kbd>SPACE</kbd> Jump &nbsp;·&nbsp; <kbd>P</kbd> Pause &nbsp;·&nbsp; <kbd>R</kbd> Restart
+      </div>
+    </header>
+
+    <!-- Game Stage Container -->
+    <section class="game-shell" aria-label="Pixel Quest Game Area">
+      <div class="canvas-wrap">
+        <canvas
+          id="game-canvas"
+          width="800"
+          height="450"
+          tabindex="0"
+          aria-label="Pixel Quest Game Canvas"
+        ></canvas>
+
+        <!-- In-Game HUD -->
+        <div id="hud" class="hud hidden" aria-live="polite">
+          <div class="hud-group hud-left">
+            <div id="hud-hearts" class="hud-hearts" aria-label="Lives"></div>
+            <div class="hud-pill hud-coins-pill" title="Coins Collected">
+              <img src="assets/coin-icon.svg" alt="Coin" class="hud-icon" />
+              <span id="hud-coins">0/0</span>
+            </div>
+          </div>
+
+          <div class="hud-group hud-center">
+            <div id="hud-level" class="hud-pill hud-level-pill">L1/3 · Emerald Meadow</div>
+          </div>
+
+          <div class="hud-group hud-right">
+            <div class="hud-pill hud-score-pill" title="Current Score">
+              <span class="hud-label">PTS</span>
+              <span id="hud-score">000000</span>
+            </div>
+            <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute sound" title="Mute Sound (M)">🔊</button>
+            <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">⏸</button>
+          </div>
+        </div>
+
+        <!-- Mobile / Touch On-Screen Controls -->
+        <div id="touch-controls" class="touch-controls hidden" aria-label="Touch Controls">
+          <div class="touch-dpad">
+            <button id="touch-left" class="touch-btn" type="button" aria-label="Move Left">◀</button>
+            <button id="touch-right" class="touch-btn" type="button" aria-label="Move Right">▶</button>
+          </div>
+          <div class="touch-actions">
+            <button id="touch-jump" class="touch-btn touch-jump" type="button" aria-label="Jump">JUMP</button>
+          </div>
+        </div>
+
+        <!-- MAIN MENU OVERLAY -->
+        <div id="overlay-menu" class="overlay overlay-menu">
+          <div class="menu-card">
+            <div class="title-badge">2D PIXEL ADVENTURE</div>
+            <h1 class="game-title">PIXEL<br />QUEST</h1>
+            <p class="game-subtitle">Jump, collect coins, dodge hazards &amp; reach the flag across 3 realms!</p>
+
+            <div class="menu-actions">
+              <button id="btn-play" class="pixel-btn btn-primary" type="button">▶ PLAY</button>
+              <button id="btn-instructions" class="pixel-btn btn-secondary" type="button">? INSTRUCTIONS</button>
+            </div>
+
+            <div class="level-select">
+              <span class="level-select-label">JUMP TO LEVEL:</span>
+              <div class="level-pills">
+                <button class="pill-btn" type="button" data-start-level="0">1 · Meadow</button>
+                <button class="pill-btn" type="button" data-start-level="1">2 · Canyon</button>
+                <button class="pill-btn" type="button" data-start-level="2">3 · Castle</button>
+              </div>
+            </div>
+
+            <div id="menu-high-score" class="high-score-tag">BEST: 000000</div>
+          </div>
+        </div>
+
+        <!-- INSTRUCTIONS OVERLAY -->
+        <div id="overlay-instructions" class="overlay hidden">
+          <div class="modal-card modal-wide">
+            <h2 class="modal-title">HOW TO PLAY</h2>
+
+            <div class="instructions-grid">
+              <div class="inst-box">
+                <h3>CONTROLS</h3>
+                <ul class="key-list">
+                  <li><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> <span>Move Left / Right</span></li>
+                  <li><kbd>SPACE</kbd> (or <kbd>↑</kbd>/<kbd>W</kbd>) <span>Jump (hold higher)</span></li>
+                  <li><kbd>P</kbd> or <kbd>ESC</kbd> <span>Pause / Resume</span></li>
+                  <li><kbd>R</kbd> <span>Restart Level</span></li>
+                  <li><kbd>M</kbd> <span>Mute / Unmute Sound</span></li>
+                </ul>
+              </div>
+
+              <div class="inst-box">
+                <h3>TIPS &amp; HAZARDS</h3>
+                <ul class="tip-list">
+                  <li>
+                    <img src="assets/coin-icon.svg" alt="Coin" class="mini-icon" />
+                    <span>Collect coins for <strong>+100 pts</strong> each.</span>
+                  </li>
+                  <li>
+                    <span class="swatch swatch-slime" aria-hidden="true"></span>
+                    <span><strong>Stomp</strong> Slimes &amp; Bats from above!</span>
+                  </li>
+                  <li>
+                    <span class="swatch swatch-beetle" aria-hidden="true"></span>
+                    <span><strong>Avoid</strong> Spiky Beetles &amp; Spikes!</span>
+                  </li>
+                  <li>
+                    <span class="swatch swatch-spring" aria-hidden="true"></span>
+                    <span>Bounce on red mushrooms to reach high ledges.</span>
+                  </li>
+                  <li>
+                    <span class="swatch swatch-flag" aria-hidden="true"></span>
+                    <span>Reach the finish flag to clear each level!</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button id="btn-instructions-back" class="pixel-btn btn-primary" type="button">← BACK</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAUSE OVERLAY -->
+        <div id="overlay-pause" class="overlay hidden">
+          <div class="modal-card">
+            <h2 class="modal-title">PAUSED</h2>
+            <div id="pause-stats" class="stats-grid"></div>
+            <div class="modal-actions vertical">
+              <button id="btn-resume" class="pixel-btn btn-primary" type="button">▶ RESUME</button>
+              <button id="btn-pause-restart" class="pixel-btn btn-secondary" type="button">↻ RESTART LEVEL</button>
+              <button id="btn-pause-menu" class="pixel-btn btn-ghost" type="button">⌂ MAIN MENU</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEVEL COMPLETE OVERLAY -->
+        <div id="overlay-level-complete" class="overlay hidden">
+          <div class="modal-card">
+            <div class="status-tag tag-gold">STAGE CLEARED</div>
+            <h2 id="lc-title" class="modal-title">LEVEL 1 CLEAR!</h2>
+            <div id="lc-stats" class="stats-grid"></div>
+            <div class="modal-actions vertical">
+              <button id="btn-next-level" class="pixel-btn btn-primary" type="button">NEXT LEVEL ▶</button>
+              <button id="btn-lc-restart" class="pixel-btn btn-secondary" type="button">↻ REPLAY LEVEL</button>
+              <button id="btn-lc-menu" class="pixel-btn btn-ghost" type="button">⌂ MAIN MENU</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME COMPLETE (VICTORY!) OVERLAY -->
+        <div id="overlay-game-complete" class="overlay hidden">
+          <div class="modal-card">
+            <div class="status-tag tag-victory">VICTORY!</div>
+            <h2 class="modal-title title-gold">YOU BEAT THE QUEST!</h2>
+            <p class="modal-copy">All 3 realms conquered. Incredible platforming!</p>
+            <div id="gc-stats" class="stats-grid"></div>
+            <div class="modal-actions vertical">
+              <button id="btn-play-again" class="pixel-btn btn-primary" type="button">★ PLAY AGAIN</button>
+              <button id="btn-gc-menu" class="pixel-btn btn-ghost" type="button">⌂ MAIN MENU</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME OVER OVERLAY -->
+        <div id="overlay-game-over" class="overlay hidden">
+          <div class="modal-card">
+            <div class="status-tag tag-danger">OUT OF LIVES</div>
+            <h2 class="modal-title title-danger">GAME OVER</h2>
+            <p class="modal-copy">Don't give up — try again and beat your best score!</p>
+            <div id="go-stats" class="stats-grid"></div>
+            <div class="modal-actions vertical">
+              <button id="btn-gameover-restart" class="pixel-btn btn-primary" type="button">↻ RESTART</button>
+              <button id="btn-gameover-menu" class="pixel-btn btn-ghost" type="button">⌂ MAIN MENU</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Built with HTML5 Canvas, CSS3 &amp; Vanilla JavaScript · Zero Frameworks</span>
+    </footer>
+  </main>
+
+  <!-- Scripts loaded in strict dependency order (compatible with HTTP & file://) -->
+  <script src="js/constants.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

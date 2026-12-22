@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 11" shape-rendering="crispEdges">
+  <!-- Outline -->
+  <rect x="2" y="0" width="3" height="1" fill="#3a0d1a"/>
+  <rect x="8" y="0" width="3" height="1" fill="#3a0d1a"/>
+  <rect x="1" y="1" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="5" y="1" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="7" y="1" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="11" y="1" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="6" y="2" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="0" y="2" width="1" height="3" fill="#3a0d1a"/>
+  <rect x="12" y="2" width="1" height="3" fill="#3a0d1a"/>
+  <rect x="1" y="5" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="11" y="5" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="2" y="6" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="10" y="6" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="3" y="7" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="9" y="7" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="4" y="8" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="8" y="8" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="5" y="9" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="7" y="9" width="1" height="1" fill="#3a0d1a"/>
+  <rect x="6" y="10" width="1" height="1" fill="#3a0d1a"/>
+  <!-- Fill -->
+  <rect x="2" y="1" width="3" height="1" fill="#f24455"/>
+  <rect x="8" y="1" width="3" height="1" fill="#f24455"/>
+  <rect x="1" y="2" width="5" height="3" fill="#f24455"/>
+  <rect x="7" y="2" width="5" height="3" fill="#f24455"/>
+  <rect x="6" y="3" width="1" height="2" fill="#e02f43"/>
+  <rect x="2" y="5" width="9" height="1" fill="#e02f43"/>
+  <rect x="3" y="6" width="7" height="1" fill="#d4243a"/>
+  <rect x="4" y="7" width="5" height="1" fill="#c01e33"/>
+  <rect x="5" y="8" width="3" height="1" fill="#b0192d"/>
+  <rect x="6" y="9" width="1" height="1" fill="#9a1324"/>
+  <!-- Shine -->
+  <rect x="2" y="2" width="2" height="1" fill="#ff9ca6"/>
+  <rect x="2" y="3" width="1" height="1" fill="#ff9ca6"/>
+</svg>

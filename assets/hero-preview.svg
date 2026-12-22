@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Pixel Art Hero Favicon / Preview -->
+  <!-- Hat / Hair -->
+  <rect x="4" y="1" width="8" height="2" fill="#d93829"/>
+  <rect x="3" y="2" width="10" height="2" fill="#e84a36"/>
+  <rect x="11" y="2" width="2" height="1" fill="#f7c948"/>
+  <!-- Face -->
+  <rect x="4" y="4" width="8" height="4" fill="#ffd1a9"/>
+  <rect x="6" y="5" width="1" height="2" fill="#1e2230"/>
+  <rect x="10" y="5" width="1" height="2" fill="#1e2230"/>
+  <rect x="4" y="4" width="1" height="3" fill="#6b3e26"/>
+  <!-- Tunic -->
+  <rect x="4" y="8" width="8" height="4" fill="#2d7dd2"/>
+  <rect x="3" y="8" width="1" height="3" fill="#ffd1a9"/>
+  <rect x="12" y="8" width="1" height="3" fill="#ffd1a9"/>
+  <rect x="4" y="10" width="8" height="1" fill="#6b3e26"/>
+  <rect x="7" y="10" width="2" height="1" fill="#f7c948"/>
+  <!-- Legs & Boots -->
+  <rect x="5" y="12" width="2" height="2" fill="#253659"/>
+  <rect x="9" y="12" width="2" height="2" fill="#253659"/>
+  <rect x="4" y="14" width="3" height="2" fill="#5a3522"/>
+  <rect x="9" y="14" width="3" height="2" fill="#5a3522"/>
+</svg>
